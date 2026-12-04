@@ -1,0 +1,42 @@
+{
+  "id": "network-triaging-agent",
+  "name": "NetworkTriagingAgent",
+  "type": "agent",
+  "version": "1.0.0",
+  "description": "A2A-T agent for IP/MPLS network triaging: resolves the network path, pulls telemetry and alarms via MCP, and relays or triggers the TMF supervisor investigation.",
+  "framework": {
+    "agentFramework": "langgraph",
+    "orchestration": "state-machine"
+  },
+  "entryPoint": "triaging_agent/agent.py",
+  "runtime": "python3.11",
+  "port": 8086,
+  "healthCheck": "/healthz",
+  "agentCard": "/.well-known/agent.json",
+  "capabilities": [
+    "network_triaging",
+    "alarm_correlation",
+    "telemetry_analysis"
+  ],
+  "dependencies": [
+    "fastapi",
+    "uvicorn",
+    "mcp",
+    "anthropic",
+    "httpx"
+  ],
+  "integration": {
+    "mcp": {
+      "requiredServers": [
+        {
+          "name": "telecom-mcp",
+          "protocol": "http-stream"
+        }
+      ],
+      "supportedProtocols": [
+        "http-stream"
+      ]
+    }
+  },
+  "owner": "team-network-ai"
+}
